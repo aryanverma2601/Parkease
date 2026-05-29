@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "ParkEase API Collection",
+    "description": "Smoke-test all endpoints through the gateway (localhost:8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "userId", "value": "1" },
+    { "key": "managerId", "value": "2" },
+    { "key": "lotId", "value": "1" },
+    { "key": "spotId", "value": "1" },
+    { "key": "bookingId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Driver",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Rahul Driver\",\n  \"email\": \"rahul@example.com\",\n  \"passwordHash\": \"password123\",\n  \"phone\": \"+919999999999\",\n  \"role\": \"DRIVER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Manager",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Priya Manager\",\n  \"email\": \"priya@example.com\",\n  \"passwordHash\": \"password123\",\n  \"role\": \"MANAGER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rahul@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lots",
+      "item": [
+        {
+          "name": "Create Lot",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/lots",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Central Mall Parking\",\n  \"address\": \"MG Road, Block A\",\n  \"city\": \"Mathura\",\n  \"latitude\": 27.4924,\n  \"longitude\": 77.6737,\n  \"totalSpots\": 50,\n  \"managerId\": 2,\n  \"openTime\": \"06:00:00\",\n  \"closeTime\": \"23:00:00\",\n  \"imageUrl\": \"https://example.com/lot.jpg\"\n}"
+            }
+          }
+        },
+        { "name": "Approve Lot (Admin)", "request": { "method": "PUT", "url": "{{baseUrl}}/lots/{{lotId}}/approve" } },
+        { "name": "Get Lots by City", "request": { "method": "GET", "url": "{{baseUrl}}/lots/city/Mathura" } },
+        { "name": "Get Nearby", "request": { "method": "GET", "url": "{{baseUrl}}/lots/nearby?lat=27.4924&lng=77.6737&radius=5" } },
+        { "name": "Search", "request": { "method": "GET", "url": "{{baseUrl}}/lots/search?q=central" } }
+      ]
+    },
+    {
+      "name": "Spots",
+      "item": [
+        {
+          "name": "Bulk Add Spots",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/spots/bulk",
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\"lotId\":1, \"spotNumber\":\"A1\", \"floor\":1, \"spotType\":\"STANDARD\", \"vehicleType\":\"FOUR_WHEELER\", \"pricePerHour\":50.0, \"isHandicapped\":false, \"EVCharging\":false},\n  {\"lotId\":1, \"spotNumber\":\"A2\", \"floor\":1, \"spotType\":\"EV\", \"vehicleType\":\"FOUR_WHEELER\", \"pricePerHour\":75.0, \"EVCharging\":true}\n]"
+            }
+          }
+        },
+        { "name": "Get Available Spots", "request": { "method": "GET", "url": "{{baseUrl}}/spots/lot/1/available" } }
+      ]
+    },
+    {
+      "name": "Vehicle",
+      "item": [
+        {
+          "name": "Register Vehicle",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/vehicles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerId\": 1,\n  \"licensePlate\": \"UP85AB1234\",\n  \"make\": \"Maruti\",\n  \"model\": \"Swift\",\n  \"color\": \"White\",\n  \"vehicleType\": \"FOUR_WHEELER\",\n  \"EV\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"lotId\": 1,\n  \"spotId\": 1,\n  \"vehiclePlate\": \"UP85AB1234\",\n  \"vehicleType\": \"FOUR_WHEELER\",\n  \"bookingType\": \"PRE_BOOKING\",\n  \"startTime\": \"2026-04-25T10:00:00\",\n  \"endTime\": \"2026-04-25T12:00:00\"\n}"
+            }
+          }
+        },
+        { "name": "Check In", "request": { "method": "PUT", "url": "{{baseUrl}}/bookings/1/checkin" } },
+        { "name": "Check Out", "request": { "method": "PUT", "url": "{{baseUrl}}/bookings/1/checkout" } },
+        { "name": "Cancel", "request": { "method": "PUT", "url": "{{baseUrl}}/bookings/1/cancel" } }
+      ]
+    },
+    {
+      "name": "Payment",
+      "item": [
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"userId\": 1,\n  \"amount\": 100.0,\n  \"mode\": \"UPI\",\n  \"description\": \"Parking fee\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        { "name": "Platform Summary", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/platform-summary" } },
+        { "name": "Daily Report", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/lot/1/daily-report" } }
+      ]
+    }
+  ]
+}
