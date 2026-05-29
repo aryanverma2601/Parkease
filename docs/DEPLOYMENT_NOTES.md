@@ -1,10 +1,10 @@
 # Deployment Notes
 
-ParkEase can be deployed in different ways depending on the goal: full production deployment, lightweight demo deployment, or local evaluation.
+ParkEase can be deployed in different ways depending on the goal: full production deployment, lightweight demo deployment, or local development.
 
-## Local Evaluation
+## Local Development
 
-For evaluation, the recommended setup is:
+For local development, the recommended setup is:
 
 - Run MySQL locally or with Docker.
 - Run RabbitMQ locally or with Docker.

@@ -59,7 +59,6 @@ Parkease/
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [Evaluation Script](docs/EVALUATION_SCRIPT.md)
 - [Deployment Notes](docs/DEPLOYMENT_NOTES.md)
 - [Backend README](parkease-backend/README.md)
 - [Frontend README](parkease-frontend/README.md)
@@ -231,4 +230,4 @@ mvn clean verify sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.toke
 
 ## Project Status
 
-The project is evaluation-ready with frontend, backend, authentication, service discovery, API Gateway routing, Swagger documentation, SonarQube configuration, and upload-safe environment variable based configuration.
+The project includes frontend, backend, authentication, service discovery, API Gateway routing, Swagger documentation, SonarQube configuration, and upload-safe environment variable based configuration.

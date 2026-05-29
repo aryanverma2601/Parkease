@@ -142,7 +142,7 @@ npm test
 
 Frontend tests use Karma and Jasmine. The most useful layers to test are components, route guards, services, and interceptors.
 
-## Useful Evaluation Explanation
+## Frontend Responsibility
 
 The frontend is responsible for user interaction, form handling, route navigation, and showing data. It does not directly know the internal backend service ports. It only talks to the API Gateway. The JWT interceptor adds the token automatically, and guards decide whether a user can access driver, manager, or admin pages.
 
