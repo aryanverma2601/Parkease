@@ -56,6 +56,14 @@ Parkease/
   docs/screenshots/    README screenshots
 ```
 
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Evaluation Script](docs/EVALUATION_SCRIPT.md)
+- [Deployment Notes](docs/DEPLOYMENT_NOTES.md)
+- [Backend README](parkease-backend/README.md)
+- [Frontend README](parkease-frontend/README.md)
+
 ## Backend Services
 
 | Service | Port | Responsibility |
